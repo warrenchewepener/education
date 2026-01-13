@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PyTutor — Learn Python</title>
+
+  <style>
+    :root{
+      --bg:#0f1115;
+      --text:#e6e6e6;
+      --muted:#9aa0a6;
+      --border:#2a2f3a;
+      --card:#161a22;
+      --shadow: 0 10px 30px rgba(0,0,0,.6);
+      --radius: 14px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    a{ color:inherit; }
+
+    .container{ max-width:1100px; margin:0 auto; padding:18px; }
+
+    header{
+      position:sticky;
+      top:0;
+      background:rgba(15,17,21,.92);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+      z-index:10;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:14px 18px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .brand{
+      font-weight:900;
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .logo{
+      width:30px;
+      height:30px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#111,#444);
+      display:inline-block;
+    }
+
+    nav{ margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
+    nav a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid transparent;
+      color:var(--muted);
+      font-weight:700;
+    }
+    nav a.active{
+      color:var(--text);
+      border-color:var(--border);
+      background:var(--card);
+    }
+
+    .grid{ display:grid; gap:14px; }
+    .cards{ grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    .card{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:var(--card);
+      box-shadow:var(--shadow);
+      padding:14px;
+    }
+    .card h3{ margin:0 0 6px; }
+    .muted{ color:var(--muted); }
+
+    .btnrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+      align-items:center;
+    }
+
+    /* ✅ Buttons: always visible + readable in dark mode */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:var(--card);
+      cursor:pointer;
+      font-weight:800;
+      user-select:none;
+      color:var(--text);
+      text-decoration:none;
+      line-height:1;
+    }
+    .btn:hover{ background:#1c2230; }
+    .btn.secondary{
+      border-color:var(--border);
+      background:transparent;
+      font-weight:700;
+    }
+    .btn.secondary:hover{ background:#151b28; }
+
+    /* ✅ Disabled buttons MUST still look visible */
+    .btn:disabled{
+      opacity:0.55;
+      cursor:not-allowed;
+      background:#101522;
+      color:var(--muted);
+      border-color:#3a4150;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--card);
+      font-size:13px;
+      color:var(--muted);
+      gap:8px;
+    }
+    .pill strong{ color:var(--text); }
+
+    .row{ display:flex; gap:14px; align-items:flex-start; }
+    .row>.main{ flex:1; }
+    .row>.side{ width:320px; position:sticky; top:90px; }
+    @media (max-width:900px){
+      .row{ flex-direction:column; }
+      .row>.side{ width:100%; position:static; }
+    }
+
+    .searchbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:10px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:var(--card);
+    }
+    .searchbar input{
+      width:100%;
+      border:0;
+      outline:0;
+      font-size:16px;
+      background:transparent;
+      color:var(--text);
+    }
+
+    .list{ margin:0; padding-left:18px; }
+    .list li{ margin:10px 0; }
+    .lessonlink{ font-weight:900; text-decoration:none; }
+    .lessonmeta{ display:block; margin-top:4px; color:var(--muted); font-size:14px; }
+
+    article{ line-height:1.7; padding:10px 2px; }
+    article h1{ margin-top:0; }
+    article h2{ margin-top:24px; }
+    pre{
+      background:#0b1020;
+      color:#e6e6e6;
+      padding:12px;
+      border-radius:12px;
+      overflow:auto;
+      border:1px solid rgba(255,255,255,.06);
+    }
+    code{ font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
+
+    .kbd{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      padding:2px 6px;
+      border:1px solid var(--border);
+      border-bottom-width:2px;
+      border-radius:8px;
+      background:var(--card);
+      font-size:13px;
+      color:var(--text);
+    }
+    .footer{
+      border-top:1px solid var(--border);
+      margin-top:24px;
+      padding:14px 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .badge{
+      font-size:12px;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--card);
+      color:var(--muted);
+      margin-left:8px;
+      vertical-align:middle;
+    }
+    .notice{
+      border:1px dashed var(--border);
+      background:var(--card);
+      border-radius:14px;
+      padding:12px;
+      color:var(--muted);
+    }
+
+    /* ✅ Quiz UI (fully visible in dark mode) */
+    .quizbox{
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:var(--card);
+      padding:14px;
+      color:var(--text);
+      box-shadow:var(--shadow);
+    }
+    .qhead{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .qtitle{ font-weight:900; margin:0; }
+    .qprogress{ color:var(--muted); font-size:13px; }
+    .qquestion{ font-weight:800; margin:12px 0 10px; white-space:pre-wrap; }
+    .choices{ display:grid; gap:10px; margin-top:10px; }
+    .choice{
+      display:flex; gap:10px; align-items:flex-start;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px;
+      background:#131a27;
+      cursor:pointer;
+      color:var(--text);
+    }
+    .choice input{ margin-top:3px; accent-color:#7aa2ff; }
+    .choice:hover{ background:#182033; }
+    .choice.correct{ border-color:#1f8f3a; }
+    .choice.wrong{ border-color:#c62828; }
+    .resultLine{ margin-top:10px; font-weight:800; }
+    .small{ font-size:13px; color:var(--muted); }
+
+    /* Ensure any generic inputs are readable */
+    input, textarea, select { color:var(--text); }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="topbar">
+    <a class="brand" href="#/">
+      <span class="logo"></span>
+      <span>PyTutor</span>
+    </a>
+
+    <nav>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/courses" data-nav="courses">Courses</a>
+      <a href="#/search" data-nav="search">Search</a>
+      <a href="#/quizzes" data-nav="quizzes">Quizzes</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container" id="app"></div>
+
+<div class="container footer">
+  © <span id="year"></span> PyTutor — Learn Python from scratch.
+</div>
+
+<script>
+  // -----------------------------
+  // DATA (courses + lessons)
+  // -----------------------------
+  const COURSES = [
+    {
+      id: "python-basics",
+      title: "Python Basics",
+      description: "Start from zero: install Python, variables, loops, functions, and files.",
+      lessons: [
+        {
+          slug: "install-python",
+          title: "Install Python",
+          summary: "Get Python installed and confirm it works.",
+          order: 1,
+          content: `
+<h1>Install Python</h1>
+<p class="muted">Goal: install Python 3 and confirm it runs.</p>
+
+<h2>1) Install Python</h2>
+<ol>
+  <li>Go to <strong>python.org</strong> and download Python 3.</li>
+  <li>On Windows, tick <strong>Add Python to PATH</strong> during install.</li>
+  <li>Verify it works:</li>
+</ol>
+
+<pre><code>python --version</code></pre>
+
+<h2>2) Install VS Code (recommended)</h2>
+<ol>
+  <li>Install VS Code.</li>
+  <li>Install the Python extension.</li>
+  <li>Open a folder for your projects.</li>
+</ol>
+
+<div class="notice">
+Tip: If <code>python</code> doesn’t work, try <code>py</code> on Windows:
+<pre><code>py --version</code></pre>
+</div>
+          `.trim()
+        },
+        {
+          slug: "variables",
+          title: "Variables",
+          summary: "Learn variables, strings, and numbers.",
+          order: 2,
+          content: `
+<h1>Variables</h1>
+<p>A variable is a name that stores a value.</p>
+
+<pre><code>name = "Warren"
+age = 30
+print(name, age)</code></pre>
+
+<h2>Types (basic)</h2>
+<pre><code>x = 10        # int
+y = 3.14      # float
+z = "hello"   # str</code></pre>
+
+<h2>Quick practice</h2>
+<ol>
+  <li>Create a variable <code>city</code> with your city name.</li>
+  <li>Create a variable <code>km</code> with a number.</li>
+  <li>Print them in one line.</li>
+</ol>
+          `.trim()
+        },
+        {
+          slug: "conditions",
+          title: "If Statements",
+          summary: "Make decisions with if/elif/else.",
+          order: 3,
+          content: `
+<h1>If Statements</h1>
+<p>Use <code>if</code> to run code only when a condition is true.</p>
+
+<pre><code>age = 18
+
+if age &gt;= 18:
+    print("Adult")
+else:
+    print("Minor")</code></pre>
+
+<h2>Comparisons</h2>
+<ul>
+  <li><code>==</code> equal</li>
+  <li><code>!=</code> not equal</li>
+  <li><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></li>
+</ul>
+
+<h2>Practice</h2>
+<p>Write an if statement that prints <code>"Pass"</code> if a score is 50 or more, otherwise <code>"Fail"</code>.</p>
+          `.trim()
+        },
+        {
+          slug: "loops",
+          title: "Loops",
+          summary: "Repeat actions with for and while loops.",
+          order: 4,
+          content: `
+<h1>Loops</h1>
+<p>Loops repeat code.</p>
+
+<h2>For loop</h2>
+<pre><code>for i in range(5):
+    print(i)</code></pre>
+
+<h2>While loop</h2>
+<pre><code>count = 3
+while count &gt; 0:
+    print("Countdown:", count)
+    count -= 1</code></pre>
+
+<h2>Practice</h2>
+<p>Print the numbers 1 to 10.</p>
+          `.trim()
+        },
+        {
+          slug: "functions",
+          title: "Functions",
+          summary: "Group code into reusable blocks.",
+          order: 5,
+          content: `
+<h1>Functions</h1>
+<p>A function is reusable code.</p>
+
+<pre><code>def greet(name):
+    return "Hello " + name
+
+print(greet("Sam"))</code></pre>
+
+<h2>Practice</h2>
+<p>Create a function <code>add(a, b)</code> that returns the sum.</p>
+          `.trim()
+        }
+      ]
+    },
+    {
+      id: "python-projects",
+      title: "Python Projects",
+      description: "Mini-projects to build confidence: calculators, text games, automation.",
+      lessons: [
+        {
+          slug: "mini-calculator",
+          title: "Mini Calculator",
+          summary: "Build a simple calculator in Python.",
+          order: 1,
+          content: `
+<h1>Mini Calculator</h1>
+<p>This project uses variables, input, and if statements.</p>
+
+<pre><code>a = float(input("Enter a number: "))
+op = input("Enter an operator (+, -, *, /): ")
+b = float(input("Enter another number: "))
+
+if op == "+":
+    print(a + b)
+elif op == "-":
+    print(a - b)
+elif op == "*":
+    print(a * b)
+elif op == "/":
+    print(a / b)
+else:
+    print("Unknown operator")</code></pre>
+
+<h2>Upgrade ideas</h2>
+<ul>
+  <li>Loop so user can do multiple calculations</li>
+  <li>Add power (<code>**</code>)</li>
+  <li>Validate division by zero</li>
+</ul>
+          `.trim()
+        }
+      ]
+    }
+  ];
+
+  // -----------------------------
+  // QUIZ DATA
+  // -----------------------------
+  // question types supported:
+  // - "mcq" (single correct option index)
+  // - "multi" (multiple correct option indexes)
+  // - "fill" (text answer, case-insensitive, trims spaces)
+  const QUIZZES = [
+    {
+      id: "basics-quiz-1",
+      title: "Python Basics Quiz 1",
+      description: "Test install, variables, and if statements.",
+      courseId: "python-basics",
+      questions: [
+        {
+          type: "mcq",
+          prompt: "Which command shows your Python version in the terminal?",
+          options: ["python --install", "python --version", "python --helpme", "pip --version"],
+          answer: 1,
+          explain: "Use python --version to print the installed Python version."
+        },
+        {
+          type: "mcq",
+          prompt: "Which of these is a valid Python variable assignment?",
+          options: ["2name = 'Sam'", "name == 'Sam'", "name = 'Sam'", "name := 'Sam'"],
+          answer: 2,
+          explain: "Use a single = to assign: name = 'Sam'."
+        },
+        {
+          type: "fill",
+          prompt: "Fill in: A number without decimals like 10 is an ____ type in Python.",
+          answerText: "int",
+          explain: "Whole numbers are ints (integer)."
+        },
+        {
+          type: "mcq",
+          prompt: "What does this print?\n\nage = 18\nif age >= 18:\n    print('Adult')\nelse:\n    print('Minor')",
+          options: ["Minor", "Adult", "18", "Error"],
+          answer: 1,
+          explain: "Because age is 18, age >= 18 is true, so it prints Adult."
+        }
+      ]
+    },
+    {
+      id: "loops-quiz-1",
+      title: "Loops Quiz",
+      description: "Test for/while loops and range().",
+      courseId: "python-basics",
+      questions: [
+        {
+          type: "mcq",
+          prompt: "What does range(5) produce in a for-loop?",
+          options: ["1 to 5", "0 to 5", "0 to 4", "1 to 4"],
+          answer: 2,
+          explain: "range(5) gives 0,1,2,3,4."
+        },
+        {
+          type: "mcq",
+          prompt: "How many times will this run?\n\nfor i in range(3):\n    print(i)",
+          options: ["2", "3", "4", "It depends"],
+          answer: 1,
+          explain: "range(3) yields 0,1,2 = 3 iterations."
+        },
+        {
+          type: "multi",
+          prompt: "Select ALL valid ways to increment x by 1 in Python.",
+          options: ["x = x + 1", "x += 1", "x++", "x =+ 1"],
+          answers: [0,1],
+          explain: "x = x + 1 and x += 1 are valid. Python does not have x++."
+        }
+      ]
+    }
+  ];
+
+  // Flatten lessons for search and routing
+  const ALL_LESSONS = COURSES.flatMap(course =>
+    course.lessons.map(l => ({
+      ...l,
+      courseId: course.id,
+      courseTitle: course.title
+    }))
+  );
+
+  // -----------------------------
+  // Progress (lessons) localStorage
+  // -----------------------------
+  function progressKey(courseId){ return `pytutor:progress:${courseId}`; }
+  function getProgress(courseId){
+    try { return JSON.parse(localStorage.getItem(progressKey(courseId)) || "[]"); }
+    catch { return []; }
+  }
+  function setProgress(courseId, arr){ localStorage.setItem(progressKey(courseId), JSON.stringify(arr)); }
+  function isDone(courseId, slug){ return getProgress(courseId).includes(slug); }
+  function toggleDone(courseId, slug){
+    const arr = getProgress(courseId);
+    const done = arr.includes(slug);
+    const next = done ? arr.filter(x => x !== slug) : [...arr, slug];
+    setProgress(courseId, next);
+    return !done;
+  }
+  function courseProgress(courseId){
+    const course = COURSES.find(c => c.id === courseId);
+    if(!course) return { done:0, total:0 };
+    const doneCount = course.lessons.filter(l => isDone(courseId, l.slug)).length;
+    return { done: doneCount, total: course.lessons.length };
+  }
+
+  // -----------------------------
+  // Quiz scores localStorage
+  // -----------------------------
+  function quizKey(quizId){ return `pytutor:quiz:${quizId}`; }
+  function getQuizAttempt(quizId){
+    try { return JSON.parse(localStorage.getItem(quizKey(quizId)) || "null"); }
+    catch { return null; }
+  }
+  function setQuizAttempt(quizId, attempt){
+    localStorage.setItem(quizKey(quizId), JSON.stringify(attempt));
+  }
+  function clearQuizAttempt(quizId){
+    localStorage.removeItem(quizKey(quizId));
+  }
+
+  // -----------------------------
+  // Helpers + router
+  // -----------------------------
+  const app = document.getElementById("app");
+
+  function setActiveNav(routeName){
+    document.querySelectorAll("nav a[data-nav]").forEach(a => {
+      a.classList.toggle("active", a.getAttribute("data-nav") === routeName);
+    });
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, s => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[s]));
+  }
+
+  function renderHome(){
+    setActiveNav("home");
+    app.innerHTML = `
+      <div class="row">
+        <div class="main">
+          <h1>Learn Python from scratch</h1>
+          <p class="muted">Beginner-friendly tutorials. Track your progress. Quizzes included.</p>
+
+          <div class="btnrow">
+            <a class="btn" href="#/courses">Browse courses</a>
+            <a class="btn secondary" href="#/search">Search lessons</a>
+            <a class="btn secondary" href="#/quizzes">Take a quiz</a>
+          </div>
+
+          <div style="margin-top:18px" class="grid cards">
+            ${COURSES.map(c => {
+              const p = courseProgress(c.id);
+              return `
+                <div class="card">
+                  <h3>${escapeHtml(c.title)} <span class="badge">${p.done}/${p.total} done</span></h3>
+                  <div class="muted">${escapeHtml(c.description)}</div>
+                  <div class="btnrow" style="margin-top:12px">
+                    <a class="btn secondary" href="#/courses/${encodeURIComponent(c.id)}">Open course</a>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="card">
+            <h3 style="margin-top:0">How to use this site</h3>
+            <ol class="list">
+              <li>Start with <a href="#/courses/python-basics">Python Basics</a></li>
+              <li>Open a lesson</li>
+              <li>Click <span class="kbd">Mark as completed</span></li>
+              <li>Try <a href="#/quizzes">quizzes</a> to test yourself</li>
+            </ol>
+            <p class="muted">Progress + quiz results save on this device.</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCourses(){
+    setActiveNav("courses");
+    app.innerHTML = `
+      <h1>Courses</h1>
+      <p class="muted">Pick a track and start learning.</p>
+
+      <div class="grid cards">
+        ${COURSES.map(c => {
+          const p = courseProgress(c.id);
+          return `
+            <a class="card" href="#/courses/${encodeURIComponent(c.id)}" style="text-decoration:none">
+              <h3 style="margin:0">${escapeHtml(c.title)} <span class="badge">${p.done}/${p.total} done</span></h3>
+              <p class="muted" style="margin:8px 0 0">${escapeHtml(c.description)}</p>
+              <div class="btnrow">
+                <span class="pill"><strong>${c.lessons.length}</strong> lessons</span>
+                <span class="pill">Click to open</span>
+              </div>
+            </a>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderCourse(courseId){
+    setActiveNav("courses");
+    const course = COURSES.find(c => c.id === courseId);
+    if(!course){
+      app.innerHTML = `<h1>Not found</h1><p class="muted">Course does not exist.</p>`;
+      return;
+    }
+    const lessons = [...course.lessons].sort((a,b)=>a.order-b.order);
+    const p = courseProgress(courseId);
+
+    // show quizzes relevant to this course
+    const courseQuizzes = QUIZZES.filter(q => q.courseId === courseId);
+
+    app.innerHTML = `
+      <div class="row">
+        <div class="main">
+          <h1>${escapeHtml(course.title)}</h1>
+          <p class="muted">${escapeHtml(course.description)}</p>
+          <div class="btnrow">
+            <span class="pill"><strong>${p.done}</strong> completed</span>
+            <span class="pill"><strong>${p.total}</strong> total</span>
+            <button class="btn secondary" id="resetProgressBtn">Reset lesson progress</button>
+          </div>
+
+          ${courseQuizzes.length ? `
+            <div class="card" style="margin-top:14px">
+              <h3 style="margin:0 0 6px">Quizzes for this course</h3>
+              <ul class="list">
+                ${courseQuizzes.map(q => {
+                  const attempt = getQuizAttempt(q.id);
+                  const label = attempt ? `${attempt.score}/${attempt.total}` : "Not taken";
+                  return `<li><a class="lessonlink" href="#/quiz/${encodeURIComponent(q.id)}">${escapeHtml(q.title)}</a>
+                          <span class="lessonmeta">${escapeHtml(q.description)} • <strong>${escapeHtml(label)}</strong></span></li>`;
+                }).join("")}
+              </ul>
+            </div>
+          ` : ""}
+
+          <ol class="list" style="margin-top:16px">
+            ${lessons.map(l => {
+              const done = isDone(courseId, l.slug);
+              return `
+                <li>
+                  <a class="lessonlink" href="#/lesson/${encodeURIComponent(courseId)}/${encodeURIComponent(l.slug)}">
+                    ${done ? "✓ " : ""}${escapeHtml(l.title)}
+                  </a>
+                  <span class="lessonmeta">${escapeHtml(l.summary || "")}</span>
+                </li>
+              `;
+            }).join("")}
+          </ol>
+        </div>
+
+        <div class="side">
+          <div class="card">
+            <h3 style="margin-top:0">Course progress</h3>
+            <p class="muted">${p.done} of ${p.total} lessons completed.</p>
+            <div class="notice">
+              Tip: After a few lessons, do a quiz to lock it in.
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if(confirm("Reset lesson progress for this course on this device?")){
+        setProgress(courseId, []);
+        renderCourse(courseId);
+      }
+    });
+  }
+
+  function renderLesson(courseId, slug){
+    setActiveNav("");
+    const course = COURSES.find(c => c.id === courseId);
+    if(!course){
+      app.innerHTML = `<h1>Not found</h1><p class="muted">Course does not exist.</p>`;
+      return;
+    }
+
+    const lessons = [...course.lessons].sort((a,b)=>a.order-b.order);
+    const i = lessons.findIndex(l => l.slug === slug);
+    const lesson = lessons[i];
+    if(!lesson){
+      app.innerHTML = `<h1>Not found</h1><p class="muted">Lesson does not exist.</p>`;
+      return;
+    }
+
+    const prev = i > 0 ? lessons[i-1] : null;
+    const next = i < lessons.length-1 ? lessons[i+1] : null;
+    const done = isDone(courseId, slug);
+
+    // Suggest a quiz when appropriate
+    const suggestQuiz = QUIZZES.find(q => q.courseId === courseId);
+
+    app.innerHTML = `
+      <div class="row">
+        <div class="main">
+          <div class="btnrow" style="margin-top:0">
+            <a class="btn secondary" href="#/courses/${encodeURIComponent(courseId)}">← Back to course</a>
+            <span class="pill">Course: <strong>${escapeHtml(course.title)}</strong></span>
+          </div>
+
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn" id="doneBtn">${done ? "✓ Completed (click to undo)" : "Mark as completed"}</button>
+            <span class="muted" id="doneStatus">${done ? "Saved on this device." : ""}</span>
+            ${suggestQuiz ? `<a class="btn secondary" href="#/quiz/${encodeURIComponent(suggestQuiz.id)}">Try a quiz</a>` : ""}
+          </div>
+
+          <article>${lesson.content}</article>
+
+          <div class="btnrow" style="margin-top:18px; justify-content: space-between;">
+            <div>
+              ${prev ? `<a class="btn secondary" href="#/lesson/${encodeURIComponent(courseId)}/${encodeURIComponent(prev.slug)}">← ${escapeHtml(prev.title)}</a>` : ""}
+            </div>
+            <div>
+              ${next ? `<a class="btn secondary" href="#/lesson/${encodeURIComponent(courseId)}/${encodeURIComponent(next.slug)}">${escapeHtml(next.title)} →</a>` : ""}
+            </div>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="card">
+            <h3 style="margin-top:0">Lessons</h3>
+            <ol class="list">
+              ${lessons.map(l => {
+                const d = isDone(courseId, l.slug);
+                const here = l.slug === slug;
+                return `
+                  <li>
+                    <a href="#/lesson/${encodeURIComponent(courseId)}/${encodeURIComponent(l.slug)}"
+                       style="text-decoration:none; font-weight:${here ? 900 : 700}">
+                      ${d ? "✓ " : ""}${escapeHtml(l.title)}
+                    </a>
+                  </li>
+                `;
+              }).join("")}
+            </ol>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("doneBtn").addEventListener("click", () => {
+      const nowDone = toggleDone(courseId, slug);
+      document.getElementById("doneBtn").textContent = nowDone ? "✓ Completed (click to undo)" : "Mark as completed";
+      document.getElementById("doneStatus").textContent = nowDone ? "Saved on this device." : "";
+      renderLesson(courseId, slug);
+    });
+  }
+
+  function renderSearch(){
+    setActiveNav("search");
+    app.innerHTML = `
+      <div class="row">
+        <div class="main">
+          <h1>Search lessons</h1>
+          <div class="searchbar">
+            <span class="muted">🔎</span>
+            <input id="q" placeholder="Search: install, variables, loops, functions..." />
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <div class="muted" id="count"></div>
+            <ul class="list" id="results" style="margin-top:10px"></ul>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="card">
+            <h3 style="margin-top:0">Search tips</h3>
+            <ul class="list">
+              <li>Try: <span class="kbd">loops</span></li>
+              <li>Try: <span class="kbd">install</span></li>
+              <li>Try: <span class="kbd">calculator</span></li>
+            </ul>
+            <p class="muted">Results update as you type.</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const q = document.getElementById("q");
+    const results = document.getElementById("results");
+    const count = document.getElementById("count");
+
+    function renderResults(){
+      const query = (q.value || "").trim().toLowerCase();
+      const hits = ALL_LESSONS.filter(l => {
+        const hay = `${l.title} ${l.summary||""} ${l.slug} ${l.courseId} ${l.courseTitle}`.toLowerCase();
+        return !query || hay.includes(query);
+      }).sort((a,b)=> a.courseTitle.localeCompare(b.courseTitle) || a.order - b.order);
+
+      count.textContent = `${hits.length} result(s)`;
+
+      results.innerHTML = hits.map(l => {
+        const done = isDone(l.courseId, l.slug);
+        return `
+          <li>
+            <a class="lessonlink" href="#/lesson/${encodeURIComponent(l.courseId)}/${encodeURIComponent(l.slug)}">
+              ${done ? "✓ " : ""}${escapeHtml(l.title)}
+            </a>
+            <span class="lessonmeta">${escapeHtml(l.courseTitle)} • ${escapeHtml(l.summary || "")}</span>
+          </li>
+        `;
+      }).join("");
+    }
+
+    q.addEventListener("input", renderResults);
+    renderResults();
+    q.focus();
+  }
+
+  // -----------------------------
+  // QUIZ PAGES
+  // -----------------------------
+  function renderQuizzes(){
+    setActiveNav("quizzes");
+    app.innerHTML = `
+      <h1>Quizzes</h1>
+      <p class="muted">Test yourself. Results save on this device.</p>
+
+      <div class="grid cards">
+        ${QUIZZES.map(q => {
+          const attempt = getQuizAttempt(q.id);
+          const scoreLine = attempt ? `${attempt.score}/${attempt.total} (${attempt.percent}%)` : "Not taken";
+          const course = COURSES.find(c => c.id === q.courseId);
+          return `
+            <div class="card">
+              <h3 style="margin:0">${escapeHtml(q.title)} <span class="badge">${escapeHtml(scoreLine)}</span></h3>
+              <p class="muted" style="margin:8px 0 0">${escapeHtml(q.description)}</p>
+              <div class="btnrow">
+                <span class="pill">Course: <strong>${escapeHtml(course ? course.title : q.courseId)}</strong></span>
+                <a class="btn secondary" href="#/quiz/${encodeURIComponent(q.id)}">Start</a>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function gradeQuestion(q, userAnswer){
+    if(q.type === "mcq"){
+      return Number(userAnswer) === q.answer;
+    }
+    if(q.type === "multi"){
+      const arr = Array.isArray(userAnswer) ? userAnswer.map(Number).sort((a,b)=>a-b) : [];
+      const ans = q.answers.slice().sort((a,b)=>a-b);
+      return arr.length === ans.length && arr.every((v, i)=>v === ans[i]);
+    }
+    if(q.type === "fill"){
+      const got = String(userAnswer ?? "").trim().toLowerCase();
+      const want = String(q.answerText ?? "").trim().toLowerCase();
+      return got === want;
+    }
+    return false;
+  }
+
+  function renderQuiz(quizId){
+    setActiveNav("quizzes");
+    const quiz = QUIZZES.find(q => q.id === quizId);
+    if(!quiz){
+      app.innerHTML = `<h1>Not found</h1><p class="muted">Quiz does not exist.</p>`;
+      return;
+    }
+
+    const course = COURSES.find(c => c.id === quiz.courseId);
+    const saved = getQuizAttempt(quizId);
+
+    // Quiz state in memory for this render (answers stored in an object)
+    const state = {
+      index: 0,
+      answers: {}, // { [questionIndex]: value }
+      reviewed: false,
+      score: 0
+    };
+
+    function mount(){
+      app.innerHTML = `
+        <div class="row">
+          <div class="main">
+            <div class="btnrow" style="margin-top:0">
+              <a class="btn secondary" href="#/quizzes">← Back to quizzes</a>
+              <span class="pill">Course: <strong>${escapeHtml(course ? course.title : quiz.courseId)}</strong></span>
+              <span class="pill"><strong>${quiz.questions.length}</strong> questions</span>
+            </div>
+
+            <h1 style="margin-bottom:6px">${escapeHtml(quiz.title)}</h1>
+            <p class="muted" style="margin-top:0">${escapeHtml(quiz.description)}</p>
+
+            ${saved ? `
+              <div class="notice" style="margin: 10px 0 14px">
+                Last attempt: <strong>${saved.score}/${saved.total}</strong> (${saved.percent}%) • ${new Date(saved.at).toLocaleString()}
+                <div class="btnrow">
+                  <button class="btn secondary" id="clearAttemptBtn">Clear saved result</button>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="quizbox" id="quizbox"></div>
+          </div>
+
+          <div class="side">
+            <div class="card">
+              <h3 style="margin-top:0">Quiz controls</h3>
+              <ul class="list">
+                <li>Answer each question</li>
+                <li>Click <span class="kbd">Submit</span> at the end</li>
+                <li>Review explanations</li>
+              </ul>
+              <p class="muted">Scores save locally (no account needed).</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if(saved){
+        document.getElementById("clearAttemptBtn").addEventListener("click", () => {
+          if(confirm("Clear saved quiz result on this device?")){
+            clearQuizAttempt(quizId);
+            renderQuiz(quizId);
+          }
+        });
+      }
+
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const qb = document.getElementById("quizbox");
+      const q = quiz.questions[state.index];
+      const total = quiz.questions.length;
+
+      const progressText = `Question ${state.index + 1} of ${total}`;
+
+      // Build UI for question type
+      let bodyHtml = "";
+      if(q.type === "mcq"){
+        const chosen = state.answers[state.index];
+        bodyHtml = `
+          <div class="qquestion">${escapeHtml(q.prompt)}</div>
+          <div class="choices">
+            ${q.options.map((opt, idx) => `
+              <label class="choice">
+                <input type="radio" name="mcq" value="${idx}" ${String(chosen) === String(idx) ? "checked" : ""}>
+                <div><strong>${String.fromCharCode(65+idx)}.</strong> ${escapeHtml(opt)}</div>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      } else if(q.type === "multi"){
+        const chosenArr = Array.isArray(state.answers[state.index]) ? state.answers[state.index] : [];
+        bodyHtml = `
+          <div class="qquestion">${escapeHtml(q.prompt)}</div>
+          <div class="choices">
+            ${q.options.map((opt, idx) => `
+              <label class="choice">
+                <input type="checkbox" value="${idx}" ${chosenArr.includes(idx) ? "checked" : ""}>
+                <div><strong>${String.fromCharCode(65+idx)}.</strong> ${escapeHtml(opt)}</div>
+              </label>
+            `).join("")}
+          </div>
+          <div class="small" style="margin-top:10px">Pick all that apply.</div>
+        `;
+      } else if(q.type === "fill"){
+        const val = state.answers[state.index] ?? "";
+        bodyHtml = `
+          <div class="qquestion">${escapeHtml(q.prompt)}</div>
+          <div class="searchbar" style="margin-top:10px">
+            <span class="muted">✍️</span>
+            <input id="fillInput" placeholder="Type your answer..." value="${escapeHtml(val)}">
+          </div>
+          <div class="small" style="margin-top:10px">Case-insensitive. Spaces trimmed.</div>
+        `;
+      }
+
+      qb.innerHTML = `
+        <div class="qhead">
+          <div>
+            <div class="qtitle">${escapeHtml(progressText)}</div>
+            <div class="qprogress muted">${escapeHtml(quiz.title)}</div>
+          </div>
+          <div class="pill">Saved: <strong>${Object.keys(state.answers).length}</strong>/${total}</div>
+        </div>
+
+        ${bodyHtml}
+
+        <div class="btnrow" style="margin-top:14px; justify-content: space-between;">
+          <div>
+            <button class="btn secondary" id="prevBtn" ${state.index === 0 ? "disabled" : ""}>← Previous</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+            ${state.index < total - 1
+              ? `<button class="btn" id="nextBtn">Next →</button>`
+              : `<button class="btn" id="submitBtn">Submit quiz</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      // Wire input listeners to save answer
+      if(q.type === "mcq"){
+        qb.querySelectorAll('input[type="radio"][name="mcq"]').forEach(r => {
+          r.addEventListener("change", (e) => {
+            state.answers[state.index] = Number(e.target.value);
+          });
+        });
+      }
+      if(q.type === "multi"){
+        qb.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener("change", () => {
+            const picked = Array.from(qb.querySelectorAll('input[type="checkbox"]:checked')).map(x => Number(x.value));
+            state.answers[state.index] = picked;
+          });
+        });
+      }
+      if(q.type === "fill"){
+        const input = document.getElementById("fillInput");
+        input.addEventListener("input", () => {
+          state.answers[state.index] = input.value;
+        });
+      }
+
+      // Nav buttons
+      const prevBtn = document.getElementById("prevBtn");
+      prevBtn && prevBtn.addEventListener("click", () => {
+        if(state.index > 0){ state.index--; renderQuestion(); }
+      });
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn && nextBtn.addEventListener("click", () => {
+        if(state.index < total - 1){ state.index++; renderQuestion(); }
+      });
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn && submitBtn.addEventListener("click", () => {
+        renderReview();
+      });
+    }
+
+    function renderReview(){
+      const total = quiz.questions.length;
+      let score = 0;
+
+      const graded = quiz.questions.map((q, idx) => {
+        const user = state.answers[idx];
+        const ok = gradeQuestion(q, user);
+        if(ok) score++;
+        return { q, idx, ok, user };
+      });
+
+      state.reviewed = true;
+      state.score = score;
+
+      const percent = Math.round((score / total) * 100);
+
+      // Save attempt
+      setQuizAttempt(quizId, {
+        score,
+        total,
+        percent,
+        at: Date.now()
+      });
+
+      const qb = document.getElementById("quizbox");
+      qb.innerHTML = `
+        <div class="qhead">
+          <div>
+            <div class="qtitle">Result</div>
+            <div class="qprogress muted">${escapeHtml(quiz.title)}</div>
+          </div>
+          <div class="pill">Score: <strong>${score}/${total}</strong> (${percent}%)</div>
+        </div>
+
+        <div class="resultLine">
+          ${percent >= 80 ? "🔥 Nice!" : percent >= 50 ? "👍 Good start!" : "💡 Keep going!"}
+          <span class="small" style="font-weight:600">Your result is saved on this device.</span>
+        </div>
+
+        <div class="btnrow" style="margin-top:12px">
+          <button class="btn secondary" id="retryBtn">Retry quiz</button>
+          <a class="btn secondary" href="#/courses/${encodeURIComponent(quiz.courseId)}">Back to course</a>
+          <a class="btn secondary" href="#/quizzes">All quizzes</a>
+        </div>
+
+        <div style="margin-top:14px" class="grid">
+          ${graded.map(item => {
+            const { q, idx, ok, user } = item;
+
+            // render user answer text
+            let your = "";
+            if(q.type === "mcq"){
+              your = (user === undefined || user === null) ? "(no answer)" : q.options[user];
+            } else if(q.type === "multi"){
+              const arr = Array.isArray(user) ? user : [];
+              your = arr.length ? arr.map(i => q.options[i]).join(", ") : "(no answer)";
+            } else if(q.type === "fill"){
+              your = (user === undefined || user === null || String(user).trim() === "") ? "(no answer)" : String(user);
+            }
+
+            // correct answer text
+            let correct = "";
+            if(q.type === "mcq"){
+              correct = q.options[q.answer];
+            } else if(q.type === "multi"){
+              correct = q.answers.map(i => q.options[i]).join(", ");
+            } else if(q.type === "fill"){
+              correct = q.answerText;
+            }
+
+            return `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+                  <div style="font-weight:900">Q${idx+1}. ${escapeHtml(q.prompt)}</div>
+                  <span class="badge">${ok ? "Correct" : "Incorrect"}</span>
+                </div>
+                <div style="margin-top:8px" class="small"><strong>Your answer:</strong> ${escapeHtml(your)}</div>
+                <div class="small"><strong>Correct:</strong> ${escapeHtml(correct)}</div>
+                <div class="small" style="margin-top:8px"><strong>Why:</strong> ${escapeHtml(q.explain || "")}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      document.getElementById("retryBtn").addEventListener("click", () => {
+        renderQuiz(quizId);
+      });
+    }
+
+    mount();
+  }
+
+  // -----------------------------
+  // Router
+  // -----------------------------
+  function renderNotFound(){
+    setActiveNav("");
+    app.innerHTML = `<h1>Page not found</h1><p class="muted">Try going back to <a href="#/">Home</a>.</p>`;
+  }
+
+  function route(){
+    const hash = location.hash || "#/";
+    const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+
+    if(parts.length === 0){ renderHome(); return; }
+
+    if(parts[0] === "courses" && parts.length === 1){ renderCourses(); return; }
+    if(parts[0] === "courses" && parts.length === 2){ renderCourse(decodeURIComponent(parts[1])); return; }
+    if(parts[0] === "lesson" && parts.length === 3){
+      renderLesson(decodeURIComponent(parts[1]), decodeURIComponent(parts[2])); return;
+    }
+    if(parts[0] === "search"){ renderSearch(); return; }
+    if(parts[0] === "quizzes"){ renderQuizzes(); return; }
+    if(parts[0] === "quiz" && parts.length === 2){ renderQuiz(decodeURIComponent(parts[1])); return; }
+
+    renderNotFound();
+  }
+
+  window.addEventListener("hashchange", route);
+  document.getElementById("year").textContent = new Date().getFullYear();
+  route();
+</script>
+</body>
+</html>
